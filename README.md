@@ -84,6 +84,7 @@ $$
 * **Minimum (kicking leg):** $\min_{t\in\mathcal{T}}\theta_{\text{ankle},k}(t)$.
 * **Net change (kicking leg):** $\theta_{\text{ankle},k}(t_{\text{end}})-\theta_{\text{ankle},k}(t_{\text{start}})$.
 * **Speed at contact (kicking leg):** 
+
 $$
 v_{\text{ankle},k}(0) = \frac{\|\mathbf{p}_{k,\text{Ankle}}(0)-\mathbf{p}_{k,\text{Ankle}}(t_{-1})\|_2}{(0-t_{-1})/1000}
 $$
