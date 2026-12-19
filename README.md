@@ -85,13 +85,14 @@ $$
 * **Net change (kicking leg):** $\theta_{\text{ankle},k}(t_{\text{end}})-\theta_{\text{ankle},k}(t_{\text{start}})$.
 * **Speed at contact (kicking leg):** $v_{\text{ankle},k}(0) = \frac{\|\mathbf{p}_{k,\text{Ankle}}(0)-\mathbf{p}_{k,\text{Ankle}}(t_{-1})\|_2}{(0-t_{-1})/1000}$.
 
+
 * **Shin (kicking leg only):**
 
 $$
 \psi_{\text{shin},k}(t) = \mathrm{atan2}\left(|\delta_z|,\sqrt{\delta_x^2+\delta_y^2}\right)\frac{180^\circ}{\pi}
 $$
 
-where $\boldsymbol{\delta} = \mathbf{p}_{k,\text{Ankle}}(t)-\mathbf{p}_{k,\text{Knee}}(t)$
+where $\boldsymbol{\delta}=\mathbf{p}_{k,\text{Ankle}}(t)-\mathbf{p}_{k,\text{Knee}}(t)$.
 
 * **At contact ($t=0$):** $\psi_{\text{shin},k}(0)$.
 * **Maximum:** $\max_{t\in\mathcal{T}}\psi_{\text{shin},k}(t)$.
