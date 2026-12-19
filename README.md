@@ -25,89 +25,75 @@ Figure 1: Visual Overview of Biomechanics Features -->
 
 The following mathematical definitions formalize the quantities illustrated in the figure. Let $\mathbf{p}_j(t) = (x_j(t), y_j(t), z_j(t)) \in \mathbb{R}^3$ denote the 3D position of joint $j$ at relative time $t$ (where $t = 0\text{ ms}$ is passer's inital contact with the ball using their kicking foot). We define three shared primitives:
 
-* **Joint angle & flexion** (`A–B–C`, where `B` is the joint of interest):
-  * **Included angle:** The angle between vectors `a − b` and `c − b`:
-
-    `arccos(((a − b) · (c − b)) / (||a − b||₂ × ||c − b||₂)) × 180° / π`
-
-  * **Flexion:** `180° − included angle`
-
-* **Horizontal orientation & wrapped difference**:
-  * **Orientation:** The horizontal angle from point `a` to point `b`:
-
-    `atan2(b_y − a_y, b_x − a_x) × 180° / π`
-
-  * **Wrapped difference:**
-
-    `((α − β + 180) mod 360) − 180`
-
-* **Leg assignment**:
-  * **Kicking leg (`k`):** The side (`left` or `right`) with the smaller minimum 3D distance from its ankle, big toe, or heel to the ball at `t = 0`.
-  * **Planting leg (`p`):** The opposite side.
-
-From these primitives, we engineered the following features:
-
 * **Passer & receiver orientation**:
-  * **Passer hip orientation:** The wrapped difference between the horizontal orientation from the passer's left hip to right hip at time `t` and the horizontal bearing from the ball at `t = 0` to the receiver at `t = 0`.
+  * **Passer hip orientation:**
 
-    `θ_hip,rel(t) = wrap(orientation(p_lHip(t), p_rHip(t)), β_P→R)`
+    $$
+    \theta_{\text{hip,rel}}(t)
+    =
+    \Delta_{\text{wrap}}\left(
+    \theta_{\text{horiz}}\left(
+    \mathbf{p}_{\text{lHip}}(t),
+    \mathbf{p}_{\text{rHip}}(t)
+    \right),
+    \beta_{P\to R}
+    \right)
+    $$
 
-  * **Receiver orientation:** The wrapped difference between the horizontal orientation from the receiver's left shoulder to right shoulder at `t = 0` and the bearing from the receiver shoulder midpoint to the ball at `t = 0`.
+    Here, $\beta_{P\to R}$ is the horizontal bearing from the ball at $t=0$ to the receiver at $t=0$.
 
-    `wrap(orientation(p_rec,lSh(0), p_rec,rSh(0)), β_R→P)`
+  * **Receiver orientation:**
+
+    $$
+    \Delta_{\text{wrap}}\left(
+    \theta_{\text{horiz}}\left(
+    \mathbf{p}_{\text{rec,lSh}}(0),
+    \mathbf{p}_{\text{rec,rSh}}(0)
+    \right),
+    \beta_{R\to P}
+    \right)
+    $$
+
+    Here, $\beta_{R\to P}$ is the horizontal bearing from the receiver shoulder midpoint to the ball at $t=0$.
 
 * **Kicking & planting leg kinematics**:
-  * **Knee (`s ∈ {k, p}`):**
+  * **Knee ($s\in\{k,p\}$):**
 
-    `φ_knee,s(t) = flex(p_s,Hip(t), p_s,Knee(t), p_s,Ankle(t))`
-
-    * **At contact (`t = 0`):** Kicking knee flexion `φ_knee,k(0)` and planting knee flexion `φ_knee,p(0)`.
-    * **Maximum (kicking leg):** `max over t ∈ T of φ_knee,k(t)`.
-    * **Minimum (kicking leg):** `min over t ∈ T of φ_knee,k(t)`.
-    * **Net change (kicking leg):** `φ_knee,k(t_end) − φ_knee,k(t_start)`.
-
-  * **Ankle (`s ∈ {k, p}`):**
-
-    `θ_ankle,s(t) = angle(p_s,Knee(t), p_s,Ankle(t), p_s,BigToe(t))`
-
-    * **At contact (`t = 0`):** Planting ankle angle `θ_ankle,p(0)`.
-    * **Maximum (kicking leg):** `max over t ∈ T of θ_ankle,k(t)`.
-    * **Minimum (kicking leg):** `min over t ∈ T of θ_ankle,k(t)`.
-    * **Net change (kicking leg):** `θ_ankle,k(t_end) − θ_ankle,k(t_start)`.
-    * **Speed at contact (kicking leg):**
-
-      `v_ankle,k(0) = ||p_k,Ankle(0) − p_k,Ankle(t₋₁)||₂ / ((0 − t₋₁) / 1000)`
-
-  * **Shin (kicking leg only):**
-
-    `ψ_shin,k(t) = atan2(|δ_z|, sqrt(δ_x² + δ_y²)) × 180° / π`
-
-    where:
-
-    `δ = p_k,Ankle(t) − p_k,Knee(t)`
-
-    * **At contact (`t = 0`):** `ψ_shin,k(0)`.
-    * **Maximum:** `max over t ∈ T of ψ_shin,k(t)`.
-    * **Minimum:** `min over t ∈ T of ψ_shin,k(t)`.
-    * **Net change:** `ψ_shin,k(t_end) − ψ_shin,k(t_start)`.
+    $$
+    \phi_{\text{knee},s}(t)
+    =
+    \mathrm{flex}\left(
+    \mathbf{p}_{s,\text{Hip}}(t),
+    \mathbf{p}_{s,\text{Knee}}(t),
+    \mathbf{p}_{s,\text{Ankle}}(t)
+    \right)
+    $$
 
 * **Upper–lower body separation**:
-  * **Passer separation at contact (`t = 0`):**
+  * **Passer separation at contact ($t=0$):**
 
-    `S(0) = wrap(θ_sh,rel(0), θ_hip,rel(0))`
+    $$
+    S(0)
+    =
+    \Delta_{\text{wrap}}\left(
+    \theta_{\text{sh,rel}}(0),
+    \theta_{\text{hip,rel}}(0)
+    \right)
+    $$
 
-    where:
+    where
 
-    `θ_sh,rel(t) = wrap(orientation(p_lSh(t), p_rSh(t)), β_P→R)`
-
-  * **Passer pre-contact change:**
-
-    `wrap(S(0), S(t₋₁))`
-
-  * **Receiver separation at contact (`t = 0`):**
-
-    `wrap(orientation(p_rec,lSh(0), p_rec,rSh(0)), orientation(p_rec,lHip(0), p_rec,rHip(0)))`
-
+    $$
+    \theta_{\text{sh,rel}}(t)
+    =
+    \Delta_{\text{wrap}}\left(
+    \theta_{\text{horiz}}\left(
+    \mathbf{p}_{\text{lSh}}(t),
+    \mathbf{p}_{\text{rSh}}(t)
+    \right),
+    \beta_{P\to R}
+    \right)
+    $$
 
 
 ### Modeling
