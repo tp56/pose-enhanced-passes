@@ -1,0 +1,18 @@
+Requirements: 
+- Data pulled from the skill corner open pose data set
+- The following packages:
+R
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(mgcv)
+library(ranger)
+library(tibble)
+library(vip)
+library(pdp)
+
+Python
+import os
+import re
+import numpy as np
+import pandas as pd

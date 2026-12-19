@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="README_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="README_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+
+
+<section id="pose-enhanced-passes" class="level1">
+<h1>pose-enhanced-passes</h1>
+<p>Pose-Enhanced Passes: Linking Biomechanics with Defensive Positioning to Estimate Pass Probabilities Theresa Pham’s PySport Analytics 2.0 Cup Submission</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Passing probabilities have traditionally been modeled using tracking data alone. Yet defensive positioning can shape a pass by limiting the passer’s time and options, applying pressure to the intended receiver, or occupying a passing lane. Tracking data can capture aspects of this context, including defender proximity and the availability of passing lanes, while pose data may provide additional information about the passer’s body position during the action.</p>
+<p>The public release of pose data creates an opportunity to assess whether biomechanical features improve pass prediction when considered alongside tracking-derived measures of defensive pressure and passing options. Using publicly available SkillCorner pose data from two Australian A-Leauge matches, we derived biomechanical features and compared models trained on biomechanical features, tracking-derived features, and both feature sets, including models incorporating tracking-model predictions. Biomechanics-only models were less predictive than tracking-based models. The stacked random forest performed the best, with a log loss and Brier score of 0.00583 and 0.0473 respectively.</p>
+</section>
+<section id="methods" class="level2">
+<h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<p>We analyzed passes from two matches with publicly available SkillCorner tracking and pose data. Features were derived for each pass to represent passing context, defensive pressure, and player biomechanics. The defensive features describe local pressure and passing options; they do not directly measure team-level defensive shape or marking assignments.</p>
+<section id="tracking-features" class="level3">
+<h3 class="anchored" data-anchor-id="tracking-features">Tracking Features</h3>
+<p>Tracking-derived features included pass distance and angle relative to goal; passer and receiver speed (m/s); the distance from the nearest defender to the passer, intended receiver, and hypothetical passing lane (m); the number of hypothetical passing lanes from the passer to teammates, defined by drawing a line from the passer to each eligible teammate at ball contact; and the number of defenders within 5 m of the passer and within 5 m of the intended receiver. These features capture aspects of defensive pressure around the ball carrier and target, proximity to the potential passing route, and the passer’s available options.</p>
+</section>
+<section id="pose-biomechanical-features" class="level3">
+<h3 class="anchored" data-anchor-id="pose-biomechanical-features">Pose &amp; Biomechanical Features</h3>
+<p>Pose-derived features were included to characterize the passer’s and receiver’s body orientation and the passer’s kicking mechanics in the context of the pass. Whereas the tracking features describe defender proximity, passing-lane coverage, and the number of available options, the pose features describe body positioning and movement around ball contact.</p>
+<!-- Figure 1 provides a visual overview of the biomechanics features. 
+
+![Visual Overview of Biomechanics Features](images/biomech_features.png)
+
+Figure 1: Visual Overview of Biomechanics Features -->
+<p>The following mathematical definitions formalize the quantities illustrated in the figure. Let <span class="math inline">\(\mathbf{p}_j(t) = (x_j(t), y_j(t), z_j(t)) \in \mathbb{R}^3\)</span> denote the 3D position of joint <span class="math inline">\(j\)</span> at relative time <span class="math inline">\(t\)</span> (where <span class="math inline">\(t = 0\text{ ms}\)</span> is passer’s inital contact with the ball using their kicking foot). We define three shared primitives:</p>
+<ul>
+<li><strong>Joint angle &amp; flexion</strong> (<span class="math inline">\(A\text{–}B\text{–}C\)</span> where B is the joint of interest):
+<ul>
+<li><strong>Included angle</strong>: <span class="math inline">\(\angle(\mathbf{a},\mathbf{b},\mathbf{c}) = \arccos\!\left(\frac{(\mathbf{a}-\mathbf{b})\cdot(\mathbf{c}-\mathbf{b})}{\|\mathbf{a}-\mathbf{b}\|_2\|\mathbf{c}-\mathbf{b}\|_2}\right)\frac{180^\circ}{\pi}\)</span>.</li>
+<li><strong>Flexion</strong>: <span class="math inline">\(\operatorname{flex}(\mathbf{a},\mathbf{b},\mathbf{c}) = 180^\circ - \angle(\mathbf{a},\mathbf{b},\mathbf{c})\)</span>.</li>
+</ul></li>
+<li><strong>Horizontal orientation &amp; wrapped difference</strong>:
+<ul>
+<li><strong>Orientation</strong>: <span class="math inline">\(\theta_{\text{horiz}}(\mathbf{a},\mathbf{b}) = \operatorname{atan2}(b_y - a_y, b_x - a_x)\frac{180^\circ}{\pi}\)</span>.</li>
+<li><strong>Wrapped difference</strong>: <span class="math inline">\(\Delta_{\text{wrap}}(\alpha,\beta) = ((\alpha - \beta + 180)\bmod 360) - 180\)</span>.</li>
+</ul></li>
+<li><strong>Leg assignment</strong>:
+<ul>
+<li><strong>Kicking leg (<span class="math inline">\(k\)</span>)</strong>: The side <span class="math inline">\(s \in \{\text{left}, \text{right}\}\)</span> with smaller minimum 3D distance from <span class="math inline">\(\{\text{Ankle}, \text{BigToe}, \text{Heel}\}\)</span> to the ball at <span class="math inline">\(t=0\)</span>.</li>
+<li><strong>Planting leg (<span class="math inline">\(p\)</span>)</strong>: The opposite side.</li>
+</ul></li>
+</ul>
+<p>From these primitives, we engineered the following features:</p>
+<ul>
+<li><strong>Passer &amp; receiver orientation</strong>:
+<ul>
+<li><strong>Passer hip orientation</strong>: <span class="math inline">\(\theta_{\text{hip,rel}}(t) = \Delta_{\text{wrap}}(\theta_{\text{horiz}}(\mathbf{p}_{\text{lHip}}(t), \mathbf{p}_{\text{rHip}}(t)), \beta_{P\to R})\)</span>, where <span class="math inline">\(\beta_{P\to R}\)</span> is the horizontal bearing from the ball at <span class="math inline">\(t=0\)</span> to the receiver at <span class="math inline">\(t=0\)</span>.</li>
+<li><strong>Receiver orientation</strong>: <span class="math inline">\(\Delta_{\text{wrap}}(\theta_{\text{horiz}}(\mathbf{p}_{\text{rec,lSh}}(0), \mathbf{p}_{\text{rec,rSh}}(0)), \beta_{R\to P})\)</span>, where <span class="math inline">\(\beta_{R\to P}\)</span> is the horizontal bearing from the receiver shoulder midpoint to the ball at <span class="math inline">\(t=0\)</span>.</li>
+</ul></li>
+<li><strong>Kicking &amp; planting leg kinematics</strong>:
+<ul>
+<li><strong>Knee (<span class="math inline">\(s \in \{k, p\}\)</span>)</strong>, where <span class="math inline">\(\phi_{\text{knee},s}(t) = \operatorname{flex}(\mathbf{p}_{s,\text{Hip}}(t), \mathbf{p}_{s,\text{Knee}}(t), \mathbf{p}_{s,\text{Ankle}}(t))\)</span>:
+<ul>
+<li><strong>At contact (<span class="math inline">\(t=0\)</span>)</strong>: Kicking knee flexion <span class="math inline">\(\phi_{\text{knee},k}(0)\)</span> and planting knee flexion <span class="math inline">\(\phi_{\text{knee},p}(0)\)</span>.</li>
+<li><strong>Maximum (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\max_{t \in \mathcal{T}} \phi_{\text{knee},k}(t)\)</span>.</li>
+<li><strong>Minimum (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\min_{t \in \mathcal{T}} \phi_{\text{knee},k}(t)\)</span>.</li>
+<li><strong>Net change (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\phi_{\text{knee},k}(t_{\text{end}}) - \phi_{\text{knee},k}(t_{\text{start}})\)</span>.</li>
+</ul></li>
+<li><strong>Ankle (<span class="math inline">\(s \in \{k, p\}\)</span>)</strong>, where <span class="math inline">\(\theta_{\text{ankle},s}(t) = \angle(\mathbf{p}_{s,\text{Knee}}(t), \mathbf{p}_{s,\text{Ankle}}(t), \mathbf{p}_{s,\text{BigToe}}(t))\)</span>:
+<ul>
+<li><strong>At contact (<span class="math inline">\(t=0\)</span>)</strong>: Planting ankle angle <span class="math inline">\(\theta_{\text{ankle},p}(0)\)</span>.</li>
+<li><strong>Maximum (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\max_{t \in \mathcal{T}} \theta_{\text{ankle},k}(t)\)</span>.</li>
+<li><strong>Minimum (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\min_{t \in \mathcal{T}} \theta_{\text{ankle},k}(t)\)</span>.</li>
+<li><strong>Net change (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\theta_{\text{ankle},k}(t_{\text{end}}) - \theta_{\text{ankle},k}(t_{\text{start}})\)</span>.</li>
+<li><strong>Speed at contact (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(v_{\text{ankle},k}(0) = \frac{\|\mathbf{p}_{k,\text{Ankle}}(0) - \mathbf{p}_{k,\text{Ankle}}(t_{-1})\|_2}{(0 - t_{-1})/1000}\)</span>.</li>
+</ul></li>
+<li><strong>Shin (<span class="math inline">\(k\)</span> only)</strong>, where <span class="math inline">\(\psi_{\text{shin},k}(t) = \operatorname{atan2}(|\delta_z|, \sqrt{\delta_x^2+\delta_y^2})\frac{180^\circ}{\pi}\)</span> and <span class="math inline">\(\boldsymbol{\delta} = \mathbf{p}_{k,\text{Ankle}}(t) - \mathbf{p}_{k,\text{Knee}}(t)\)</span>:
+<ul>
+<li><strong>At contact (<span class="math inline">\(t=0\)</span>)</strong>: <span class="math inline">\(\psi_{\text{shin},k}(0)\)</span>.</li>
+<li><strong>Maximum (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\max_{t \in \mathcal{T}} \psi_{\text{shin},k}(t)\)</span>.</li>
+<li><strong>Minimum (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\min_{t \in \mathcal{T}} \psi_{\text{shin},k}(t)\)</span>.</li>
+<li><strong>Net change (<span class="math inline">\(k\)</span>)</strong>: <span class="math inline">\(\psi_{\text{shin},k}(t_{\text{end}}) - \psi_{\text{shin},k}(t_{\text{start}})\)</span>.</li>
+</ul></li>
+</ul></li>
+<li><strong>Upper–lower body separation</strong>:
+<ul>
+<li><strong>Passer separation at contact (<span class="math inline">\(t=0\)</span>)</strong>: <span class="math inline">\(S(0) = \Delta_{\text{wrap}}(\theta_{\text{sh,rel}}(0), \theta_{\text{hip,rel}}(0))\)</span>, where <span class="math inline">\(\theta_{\text{sh,rel}}(t) = \Delta_{\text{wrap}}(\theta_{\text{horiz}}(\mathbf{p}_{\text{lSh}}(t), \mathbf{p}_{\text{rSh}}(t)), \beta_{P\to R})\)</span>.</li>
+<li><strong>Passer pre-contact change</strong>: <span class="math inline">\(\Delta_{\text{wrap}}(S(0), S(t_{-1}))\)</span>.</li>
+<li><strong>Receiver separation at contact (<span class="math inline">\(t=0\)</span>)</strong>: <span class="math inline">\(\Delta_{\text{wrap}}(\theta_{\text{horiz}}(\mathbf{p}_{\text{rec,lSh}}(0), \mathbf{p}_{\text{rec,rSh}}(0)), \theta_{\text{horiz}}(\mathbf{p}_{\text{rec,lHip}}(0), \mathbf{p}_{\text{rec,rHip}}(0)))\)</span>.</li>
+</ul></li>
+</ul>
+</section>
+<section id="modeling" class="level3">
+<h3 class="anchored" data-anchor-id="modeling">Modeling</h3>
+<p>We fit generalized linear models (GLMs), generalized additive models (GAMs), and random forests on three feature sets: tracking-only, biomechanics-only, and combined. We also evaluated offset GLMs/GAMs using the tracking-only random forest predictions, and a stacked random forest incorporating the tracking-only random forest’s predicted logit alongside the biomechanics features. All models were evaluated on the performance cross validation process (an 80/20 split with two folds, one fold = one match) on the two matches with publicly available biomechanics data.</p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>The tracking-only random forest outperformed the biomechanics-only random forest (log loss: 0.102 vs.&nbsp;0.116; Brier score: 0.335 vs.&nbsp;0.385). The combined-feature random forest performed slightly better than the tracking-only model (0.0990 and 0.325), while the stacked random forest had the lowest reported scores (log loss: 0.00583; Brier score: 0.0473).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Log loss</th>
+<th style="text-align: right;">Brier score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stacked random forest</td>
+<td style="text-align: right;">0.00583</td>
+<td style="text-align: right;">0.0473</td>
+</tr>
+<tr class="even">
+<td>GAM-offset random forest</td>
+<td style="text-align: right;">0.0339</td>
+<td style="text-align: right;">0.148</td>
+</tr>
+<tr class="odd">
+<td>Tracking GLM</td>
+<td style="text-align: right;">0.0979</td>
+<td style="text-align: right;">0.320</td>
+</tr>
+<tr class="even">
+<td>Tracking GAM</td>
+<td style="text-align: right;">0.0988</td>
+<td style="text-align: right;">0.322</td>
+</tr>
+<tr class="odd">
+<td>Combined-feature random forest</td>
+<td style="text-align: right;">0.0990</td>
+<td style="text-align: right;">0.325</td>
+</tr>
+<tr class="even">
+<td>Tracking random forest</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: right;">0.335</td>
+</tr>
+<tr class="odd">
+<td>GLM with offset</td>
+<td style="text-align: right;">0.0968</td>
+<td style="text-align: right;">0.339</td>
+</tr>
+<tr class="even">
+<td>Combined-feature GLM</td>
+<td style="text-align: right;">0.0993</td>
+<td style="text-align: right;">0.341</td>
+</tr>
+<tr class="odd">
+<td>Combined-feature GAM</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">0.343</td>
+</tr>
+<tr class="even">
+<td>GAM with offset</td>
+<td style="text-align: right;">0.0987</td>
+<td style="text-align: right;">0.348</td>
+</tr>
+<tr class="odd">
+<td>Biomechanics random forest</td>
+<td style="text-align: right;">0.116</td>
+<td style="text-align: right;">0.385</td>
+</tr>
+<tr class="even">
+<td>Biomechanics GLM</td>
+<td style="text-align: right;">0.121</td>
+<td style="text-align: right;">0.425</td>
+</tr>
+<tr class="odd">
+<td>Biomechanics GAM</td>
+<td style="text-align: right;">0.121</td>
+<td style="text-align: right;">0.425</td>
+</tr>
+</tbody>
+</table>
+<p>Table 1: Performance for Various Model Types</p>
+<p>As shown in Figure 1, maximum kicking-ankle angle and kicking-knee flexion at ball contact were the most important variables in the stacked random forest. These pose-derived features may contribute information alongside tracking measures of defensive pressure and passing options, though they do not directly measure defensive positioning. Results should be interpreted cautiously given the two-match evaluation.</p>
+<p><img src="images/stacked_vip.png" class="img-fluid" alt="Stacked Model Variable Importance Plot"> Figure 1: Stacked Model Variable Importances Plot</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>We found that pose-derived biomechanical features may add predictive information when combined with tracking measures of defensive pressure and passing options, although biomechanics-only models were less predictive than tracking-based models. The stacked random forest performed best in our two-match evaluation, with kicking-ankle angle and knee flexion at ball contact among its most important features. However, these results are preliminary. The small dataset and limited evaluation restrict how broadly they can be interpreted, and the analysis does not directly establish how defensive positioning affects pass outcomes. Future work should test the approach on more matches, improve pass extraction and ball-contact estimates, and explore pose-based measures of balance alongside team-level defensive shape and spacing.</p>
+</section>
+<section id="instructions" class="level2">
+<h2 class="anchored" data-anchor-id="instructions">Instructions:</h2>
+<ol type="1">
+<li><strong>Pull the data</strong>
+<ul>
+<li>Download data from SkillCorner into the <code>data</code> folder.</li>
+<li>Download all requirment packages (list in <code>requirements.txt</code>)</li>
+</ul></li>
+<li><strong>Process the data</strong>
+<ul>
+<li>Run <code>load_tracking.py</code> for each <code>match_id</code> to include in the analysis. Save the list of <code>match_id</code>s for the following steps.</li>
+<li>Run <code>get_passes.py</code> to extract passing events from the dynamic events.</li>
+<li>Run <code>get_xp_frame.py</code> to create a tracking-features-only dataset.</li>
+<li>Run <code>match_pose_tracking.py</code> to load pose data, then run <code>featurize.py</code> to build a pose-only featurized dataset.</li>
+</ul></li>
+<li><strong>Modeling</strong>
+<ul>
+<li>Run <code>gam.R</code> to build models comparing tracking-data-only models.</li>
+<li>Run <code>biomech_comparison.R</code> to build pose-plus-tracking models and perform the analysis.</li>
+</ul></li>
+</ol>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
