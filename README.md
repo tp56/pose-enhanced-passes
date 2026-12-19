@@ -27,9 +27,9 @@ The following mathematical definitions formalize the quantities illustrated in t
 
 * **Joint angle & flexion** ($A\text{–}B\text{–}C$ where B is the joint of interest):
   * **Included angle**: $\angle(\mathbf{a},\mathbf{b},\mathbf{c}) = \arccos\!\left(\frac{(\mathbf{a}-\mathbf{b})\cdot(\mathbf{c}-\mathbf{b})}{\|\mathbf{a}-\mathbf{b}\|_2\|\mathbf{c}-\mathbf{b}\|_2}\right)\frac{180^\circ}{\pi}$.
-  * **Flexion**: $\operatorname{flex}(\mathbf{a},\mathbf{b},\mathbf{c}) = 180^\circ - \angle(\mathbf{a},\mathbf{b},\mathbf{c})$.
+  * **Flexion**: $\mathrm{flex}(\mathbf{a},\mathbf{b},\mathbf{c}) = 180^\circ - \angle(\mathbf{a},\mathbf{b},\mathbf{c})$.
 * **Horizontal orientation & wrapped difference**:
-  * **Orientation**: $\theta_{\text{horiz}}(\mathbf{a},\mathbf{b}) = \operatorname{atan2}(b_y - a_y, b_x - a_x)\frac{180^\circ}{\pi}$.
+  * **Orientation**: $\theta_{\text{horiz}}(\mathbf{a},\mathbf{b}) = \mathrm{atan2}(b_y - a_y, b_x - a_x)\frac{180^\circ}{\pi}$.
   * **Wrapped difference**: $\Delta_{\text{wrap}}(\alpha,\beta) = ((\alpha - \beta + 180)\bmod 360) - 180$.
 * **Leg assignment**:
   * **Kicking leg ($k$)**: The side $s \in \{\text{left}, \text{right}\}$ with smaller minimum 3D distance from $\{\text{Ankle}, \text{BigToe}, \text{Heel}\}$ to the ball at $t=0$.
@@ -42,7 +42,7 @@ From these primitives, we engineered the following features:
   * **Receiver orientation**: $\Delta_{\text{wrap}}(\theta_{\text{horiz}}(\mathbf{p}_{\text{rec,lSh}}(0), \mathbf{p}_{\text{rec,rSh}}(0)), \beta_{R\to P})$, where $\beta_{R\to P}$ is the horizontal bearing from the receiver shoulder midpoint to the ball at $t=0$.
 
 * **Kicking & planting leg kinematics**:
-  * **Knee ($s \in \{k, p\}$)**, where $\phi_{\text{knee},s}(t) = \operatorname{flex}(\mathbf{p}_{s,\text{Hip}}(t), \mathbf{p}_{s,\text{Knee}}(t), \mathbf{p}_{s,\text{Ankle}}(t))$:
+  * **Knee ($s \in \{k, p\}$)**, where $\phi_{\text{knee},s}(t) = \mathrm{flex}(\mathbf{p}_{s,\text{Hip}}(t), \mathbf{p}_{s,\text{Knee}}(t), \mathbf{p}_{s,\text{Ankle}}(t))$:
     * **At contact ($t=0$)**: Kicking knee flexion $\phi_{\text{knee},k}(0)$ and planting knee flexion $\phi_{\text{knee},p}(0)$.
     * **Maximum ($k$)**: $\max_{t \in \mathcal{T}} \phi_{\text{knee},k}(t)$.
     * **Minimum ($k$)**: $\min_{t \in \mathcal{T}} \phi_{\text{knee},k}(t)$.
@@ -53,7 +53,7 @@ From these primitives, we engineered the following features:
     * **Minimum ($k$)**: $\min_{t \in \mathcal{T}} \theta_{\text{ankle},k}(t)$.
     * **Net change ($k$)**: $\theta_{\text{ankle},k}(t_{\text{end}}) - \theta_{\text{ankle},k}(t_{\text{start}})$.
     * **Speed at contact ($k$)**: $v_{\text{ankle},k}(0) = \frac{\|\mathbf{p}_{k,\text{Ankle}}(0) - \mathbf{p}_{k,\text{Ankle}}(t_{-1})\|_2}{(0 - t_{-1})/1000}$.
-  * **Shin ($k$ only)**, where $\psi_{\text{shin},k}(t) = \operatorname{atan2}(|\delta_z|, \sqrt{\delta_x^2+\delta_y^2})\frac{180^\circ}{\pi}$ and $\boldsymbol{\delta} = \mathbf{p}_{k,\text{Ankle}}(t) - \mathbf{p}_{k,\text{Knee}}(t)$:
+  * **Shin ($k$ only)**, where $\psi_{\text{shin},k}(t) = \mathrm{atan2}(|\delta_z|, \sqrt{\delta_x^2+\delta_y^2})\frac{180^\circ}{\pi}$ and $\boldsymbol{\delta} = \mathbf{p}_{k,\text{Ankle}}(t) - \mathbf{p}_{k,\text{Knee}}(t)$:
     * **At contact ($t=0$)**: $\psi_{\text{shin},k}(0)$.
     * **Maximum ($k$)**: $\max_{t \in \mathcal{T}} \psi_{\text{shin},k}(t)$.
     * **Minimum ($k$)**: $\min_{t \in \mathcal{T}} \psi_{\text{shin},k}(t)$.
