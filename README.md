@@ -91,8 +91,7 @@ $$
 \psi_{\text{shin},k}(t) = \mathrm{atan2}\left(|\delta_z|,\sqrt{\delta_x^2+\delta_y^2}\right)\frac{180^\circ}{\pi}
 $$
 
-where 
-$$\boldsymbol{\delta} = \mathbf{p}_{k,\text{Ankle}}(t)-\mathbf{p}_{k,\text{Knee}}(t)$$
+where $\boldsymbol{\delta} = \mathbf{p}_{k,\text{Ankle}}(t)-\mathbf{p}_{k,\text{Knee}}(t)$
 
 * **At contact ($t=0$):** $\psi_{\text{shin},k}(0)$.
 * **Maximum:** $\max_{t\in\mathcal{T}}\psi_{\text{shin},k}(t)$.
