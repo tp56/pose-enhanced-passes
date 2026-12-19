@@ -40,33 +40,41 @@ The following mathematical definitions formalize the quantities illustrated in t
 From these primitives, we engineered the following features:
 
 * **Passer & receiver orientation**:
-  * **Passer hip orientation:** $\theta_{\text{hip,rel}}(t) = \Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{lHip}}(t),\mathbf{p}_{\text{rHip}}(t)\right),\beta_{P\to R}\right)$, where $\beta_{P\to R}$ is the horizontal bearing from the ball at $t=0$ to the receiver at $t=0$.
-  * **Receiver orientation:** $\Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{rec,lSh}}(0),\mathbf{p}_{\text{rec,rSh}}(0)\right),\beta_{R\to P}\right)$, where $\beta_{R\to P}$ is the horizontal bearing from the receiver shoulder midpoint to the ball at $t=0$.
+  * **Passer hip orientation:** 
+  $$\theta_{\text{hip,rel}}(t) = \Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{lHip}}(t),\mathbf{p}_{\text{rHip}}(t)\right),\beta_{P\to R}\right)$$, where $\beta_{P\to R}$ is the horizontal bearing from the ball at $t=0$ to the receiver at $t=0$.
+  * **Receiver orientation:** 
+  $$\Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{rec,lSh}}(0),\mathbf{p}_{\text{rec,rSh}}(0)\right),\beta_{R\to P}\right)$$, where $\beta_{R\to P}$ is the horizontal bearing from the receiver shoulder midpoint to the ball at $t=0$.
 
 * **Kicking & planting leg kinematics**:
-  * **Knee ($s\in\{k,p\}$):** $\phi_{\text{knee},s}(t) = \mathrm{flex}\left(\mathbf{p}_{s,\text{Hip}}(t),\mathbf{p}_{s,\text{Knee}}(t),\mathbf{p}_{s,\text{Ankle}}(t)\right)$.
+  * **Knee ($s\in\{k,p\}$):** 
+$$\phi_{\text{knee},s}(t) = \mathrm{flex}\left(\mathbf{p}_{s,\text{Hip}}(t),\mathbf{p}_{s,\text{Knee}}(t),\mathbf{p}_{s,\text{Ankle}}(t)\right)$$.
     * **At contact ($t=0$):** Kicking knee flexion $\phi_{\text{knee},k}(0)$ and planting knee flexion $\phi_{\text{knee},p}(0)$.
     * **Maximum (kicking leg):** $\max_{t\in\mathcal{T}}\phi_{\text{knee},k}(t)$.
     * **Minimum (kicking leg):** $\min_{t\in\mathcal{T}}\phi_{\text{knee},k}(t)$.
     * **Net change (kicking leg):** $\phi_{\text{knee},k}(t_{\text{end}})-\phi_{\text{knee},k}(t_{\text{start}})$.
 
-  * **Ankle ($s\in\{k,p\}$):** $\theta_{\text{ankle},s}(t) = \angle\left(\mathbf{p}_{s,\text{Knee}}(t),\mathbf{p}_{s,\text{Ankle}}(t),\mathbf{p}_{s,\text{BigToe}}(t)\right)$.
+  * **Ankle ($s\in\{k,p\}$):** 
+  $$\theta_{\text{ankle},s}(t) = \angle\left(\mathbf{p}_{s,\text{Knee}}(t),\mathbf{p}_{s,\text{Ankle}}(t),\mathbf{p}_{s,\text{BigToe}}(t)\right)$$.
     * **At contact ($t=0$):** Planting ankle angle $\theta_{\text{ankle},p}(0)$.
     * **Maximum (kicking leg):** $\max_{t\in\mathcal{T}}\theta_{\text{ankle},k}(t)$.
     * **Minimum (kicking leg):** $\min_{t\in\mathcal{T}}\theta_{\text{ankle},k}(t)$.
     * **Net change (kicking leg):** $\theta_{\text{ankle},k}(t_{\text{end}})-\theta_{\text{ankle},k}(t_{\text{start}})$.
     * **Speed at contact (kicking leg):** $v_{\text{ankle},k}(0) = \frac{\|\mathbf{p}_{k,\text{Ankle}}(0)-\mathbf{p}_{k,\text{Ankle}}(t_{-1})\|_2}{(0-t_{-1})/1000}$.
 
-  * **Shin (kicking leg only):** $\psi_{\text{shin},k}(t) = \mathrm{atan2}\left(|\delta_z|,\sqrt{\delta_x^2+\delta_y^2}\right)\frac{180^\circ}{\pi}$, where $\boldsymbol{\delta} = \mathbf{p}_{k,\text{Ankle}}(t)-\mathbf{p}_{k,\text{Knee}}(t)$.
+  * **Shin (kicking leg only):** 
+  $$\psi_{\text{shin},k}(t) = \mathrm{atan2}\left(|\delta_z|,\sqrt{\delta_x^2+\delta_y^2}\right)\frac{180^\circ}{\pi}$$, where $$\boldsymbol{\delta} = \mathbf{p}_{k,\text{Ankle}}(t)-\mathbf{p}_{k,\text{Knee}}(t)$$.
     * **At contact ($t=0$):** $\psi_{\text{shin},k}(0)$.
     * **Maximum:** $\max_{t\in\mathcal{T}}\psi_{\text{shin},k}(t)$.
     * **Minimum:** $\min_{t\in\mathcal{T}}\psi_{\text{shin},k}(t)$.
     * **Net change:** $\psi_{\text{shin},k}(t_{\text{end}})-\psi_{\text{shin},k}(t_{\text{start}})$.
 
 * **Upper–lower body separation**:
-  * **Passer separation at contact ($t=0$):** $S(0) = \Delta_{\text{wrap}}\left(\theta_{\text{sh,rel}}(0),\theta_{\text{hip,rel}}(0)\right)$, where $\theta_{\text{sh,rel}}(t) = \Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{lSh}}(t),\mathbf{p}_{\text{rSh}}(t)\right),\beta_{P\to R}\right)$.
-  * **Passer pre-contact change:** $\Delta_{\text{wrap}}\left(S(0),S(t_{-1})\right)$.
-  * **Receiver separation at contact ($t=0$):** $\Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{rec,lSh}}(0),\mathbf{p}_{\text{rec,rSh}}(0)\right),\theta_{\text{horiz}}\left(\mathbf{p}_{\text{rec,lHip}}(0),\mathbf{p}_{\text{rec,rHip}}(0)\right)\right)$.
+  * **Passer separation at contact ($t=0$):** 
+  $$S(0) = \Delta_{\text{wrap}}\left(\theta_{\text{sh,rel}}(0),\theta_{\text{hip,rel}}(0)\right)$$, where $$\theta_{\text{sh,rel}}(t) = \Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{lSh}}(t),\mathbf{p}_{\text{rSh}}(t)\right),\beta_{P\to R}\right)$$.
+  * **Passer pre-contact change:** 
+  $$\Delta_{\text{wrap}}\left(S(0),S(t_{-1})\right)$$.
+  * **Receiver separation at contact ($t=0$):** 
+  $$\Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{rec,lSh}}(0),\mathbf{p}_{\text{rec,rSh}}(0)\right),\theta_{\text{horiz}}\left(\mathbf{p}_{\text{rec,lHip}}(0),\mathbf{p}_{\text{rec,rHip}}(0)\right)\right)$$.
 
 
 
