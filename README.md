@@ -122,7 +122,6 @@ From these primitives, we engineered the following features:
     \(\Delta_{\text{wrap}}\left(\theta_{\text{horiz}}\left(\mathbf{p}_{\text{rec,lSh}}(0),\mathbf{p}_{\text{rec,rSh}}(0)\right),\theta_{\text{horiz}}\left(\mathbf{p}_{\text{rec,lHip}}(0),\mathbf{p}_{\text{rec,rHip}}(0)\right)\right)\)
     ```
 
-
 ### Modeling
 We fit generalized linear models (GLMs), generalized additive models (GAMs), and random forests on three feature sets: tracking-only, biomechanics-only, and combined. We also evaluated offset GLMs/GAMs using the tracking-only random forest predictions, and a stacked random forest incorporating the tracking-only random forest's predicted logit alongside the biomechanics features. All models were evaluated on the performance cross validation process (an 80/20 split with two folds, one fold = one match) on the two matches with publicly available biomechanics data. 
 
